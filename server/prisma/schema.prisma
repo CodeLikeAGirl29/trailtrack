@@ -1,0 +1,64 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id           String     @id @default(cuid())
+  email        String     @unique
+  passwordHash String
+  name         String
+  createdAt    DateTime   @default(now())
+  activities   Activity[]
+}
+
+enum ActivityType {
+  HIKE
+  RUN
+  RIDE
+}
+
+model Activity {
+  id             String       @id @default(cuid())
+  userId         String
+  user           User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  type           ActivityType
+  title          String
+  date           DateTime
+  distanceKm     Float
+  durationMin    Int
+  elevationGainM Float?
+  notes          String?
+  createdAt      DateTime     @default(now())
+  routePoints    RoutePoint[]
+  photos         Photo[]
+
+  @@index([userId])
+}
+
+model RoutePoint {
+  id          String   @id @default(cuid())
+  activityId  String
+  activity    Activity @relation(fields: [activityId], references: [id], onDelete: Cascade)
+  lat         Float
+  lng         Float
+  elevationM  Float?
+  sequence    Int
+
+  @@index([activityId])
+}
+
+model Photo {
+  id         String   @id @default(cuid())
+  activityId String
+  activity   Activity @relation(fields: [activityId], references: [id], onDelete: Cascade)
+  url        String
+  caption    String?
+  createdAt  DateTime @default(now())
+
+  @@index([activityId])
+}

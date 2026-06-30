@@ -1,0 +1,33 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    background-color: #E8E1D3;
+    background-image:
+      radial-gradient(circle at 20% 10%, rgba(74, 120, 86, 0.06), transparent 40%),
+      radial-gradient(circle at 85% 30%, rgba(199, 108, 77, 0.05), transparent 35%);
+  }
+
+  ::selection {
+    background-color: #C76C4D;
+    color: #FAF8F3;
+  }
+
+  *:focus-visible {
+    outline: 2px solid #4A7856;
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  .ridge-divider {
+    height: 10px;
+    width: 100%;
+    background-repeat: repeat-x;
+    background-size: 28px 10px;
+    background-image: linear-gradient(135deg, transparent 45%, #4A7856 45%, #4A7856 55%, transparent 55%);
+    opacity: 0.5;
+  }
+}
